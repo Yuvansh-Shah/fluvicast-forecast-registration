@@ -1,0 +1,180 @@
+{
+ "forecast_for": "monsoon 2026 (June to September 2026)",
+ "written": "2026-10-12 01:40:42 +0530",
+ "nature": "blind test, not a true forecast: the monsoon is over, but the dry-season 2026-27 images that show its result did not exist when this file was written and have never been opened",
+ "latest_input": "dry season 2025-26 (images to 28 February 2026); monsoon-size features to monsoon 2025",
+ "code_commit_before_forecast": "d2dbd6024a99e6f93a411ac10d7ce2e2c180f298",
+ "code_dirty": true,
+ "model": {
+  "rung": "D",
+  "name": "D combined",
+  "params": {
+   "num_leaves": 15,
+   "min_child_samples": 40,
+   "n_estimators": 400
+  },
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "features": [
+   "r_lag1",
+   "r_lag2",
+   "r_lag3",
+   "r_sum5",
+   "epr5",
+   "epr10",
+   "lrr5",
+   "lrr10",
+   "lrr_all",
+   "yrs_since_erosion",
+   "r_std10",
+   "r_max10",
+   "ero_freq",
+   "accreted_lag1",
+   "dist_channel",
+   "channel_width",
+   "approach1",
+   "approach3",
+   "attack_angle",
+   "water_frac_500",
+   "water_frac_1000",
+   "water_frac_2000",
+   "d_water_frac_500",
+   "dist_thalweg",
+   "thalweg_approach1",
+   "thalweg_approach3",
+   "bar_width",
+   "bar_growth1",
+   "bar_growth3",
+   "sand_frac_2000",
+   "n_channels",
+   "belt_width",
+   "d_belt_width1",
+   "water_width",
+   "d_n_channels1",
+   "bank_curv_1km",
+   "bank_curv_3km",
+   "bank_curv_up2",
+   "bank_curv_up6",
+   "thal_curv_outer",
+   "thal_curv_up3",
+   "thal_curv_up10",
+   "q_near_max",
+   "q_near_mean",
+   "q_normal_max",
+   "tau_near_max",
+   "u_near_max",
+   "d_q_near1",
+   "depth_near_max",
+   "q_peak_z_prev",
+   "q_jjas_z_prev",
+   "q_highdays_prev",
+   "rain_z_prev",
+   "q_peak_z_prev3",
+   "ndvi_bank",
+   "ndvi_inland",
+   "stable_frac_300",
+   "offbelt_frac_300",
+   "bright_bank",
+   "elev_rel",
+   "up_r_lag1",
+   "up_eroded_lag1",
+   "up_dist_channel",
+   "up_approach1",
+   "up_q_near",
+   "up3_r_lag1",
+   "dn_r_lag1",
+   "dn_eroded_lag1",
+   "dn_dist_channel",
+   "dn_approach1",
+   "reach_code",
+   "side",
+   "s_frac",
+   "d_m",
+   "unet_p300",
+   "unet_pmax",
+   "unet_exp_ha"
+  ],
+  "training_rows": 63312,
+  "training_monsoons": [
+   1990,
+   2025
+  ],
+  "training_reaches": [
+   "dhubri",
+   "majuli"
+  ],
+  "calibrator": "platt",
+  "conformal_Q_m": -0.02352684215548176,
+  "calibration_years": [
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ]
+ },
+ "map_pipeline": {
+  "noise_floor_m": {
+   "landsat": 60.0,
+   "s2": 20.0
+  },
+  "stable_seasons": 2,
+  "classifier_sha256": {
+   "landsat": "24e03b29c30032f8900175ee02f2dd04b89374da894f8a3da5d9b13ea251854d",
+   "s2": "d6547c856042fbe9d78f5d49640e7de8779b5fd5012663e5032a0d68ede1c013"
+  }
+ },
+ "primary_analysis": "share of eroded transects inside the top 10% flagged, model against 'regression rate', pooled over the two Brahmaputra reaches",
+ "expected_range_for_this_season": {
+  "model_capture@10": {
+   "n": 5,
+   "mean": 0.4117360611228517,
+   "sd": 0.06062066501841727,
+   "lo": 0.270167340097578,
+   "hi": 0.5533047821481254,
+   "level": 0.9
+  },
+  "model_minus_baseline": {
+   "n": 5,
+   "mean": 0.2529067393431696,
+   "sd": 0.03811980605505658,
+   "lo": 0.16388475010391754,
+   "hi": 0.3419287285824216,
+   "level": 0.9
+  },
+  "from": "the five held-out monsoons 2021 to 2025 (90% prediction interval for one further year)"
+ },
+ "counts": {
+  "dhubri": {
+   "transects": 1025,
+   "high": 104,
+   "unusual": 1,
+   "expected_loss_ha": 925.4404999999999
+  },
+  "majuli": {
+   "transects": 816,
+   "high": 83,
+   "unusual": 14,
+   "expected_loss_ha": 329.62275
+  },
+  "malda": {
+   "transects": 829,
+   "high": 88,
+   "unusual": 96,
+   "expected_loss_ha": 629.7215
+  }
+ },
+ "transfer_note": "malda is forecast by the Brahmaputra model untouched; it has never been used in training",
+ "forecast_sha256": "f7791c91e339106ad2d0b42e7575d41fa4aedeedb6db9d722d8d8209311b55ce",
+ "scoring_rule": "no retuning, no changed thresholds, no dropped stretches; scored by scripts/s12_score_blind.py"
+}
